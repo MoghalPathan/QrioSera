@@ -117,7 +117,7 @@ def main():
         if it == args.max_iters:
             break
 
-        x, y = get_batch("gtrain", BLOCK_SIZE, BATCH_SIZE, device)
+        x, y = get_batch("train", BLOCK_SIZE, BATCH_SIZE, device)
         with torch.autocast(device_type=device, dtype=torch.float16, enabled=use_amp):
             _, loss = model(x, y)
 
