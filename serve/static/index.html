@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QrioSera</title> 
+<style>
+    :root {
+        --bg: #f6f7f9;
+        --card: #ffffff;
+        --text: #1b1f24;
+        --muted: #5b6672;
+        --line: #d9dee4;
+        --accent: #2f6fed;
+        --accent-text: #fffff;
+    }
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --bg: #0f1318;
+            --card: #171c23;
+            --text: #e8ecf1;
+            --muted: #98a3b0;
+            --line: #2a323c;
+            --accent: #5b8def;
+            --accent-text: #0b1220;
+        }
+    }
+    * { box-sizing: border-box; }
+    body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        line-height: 1.5;
+    }
+    main { max-width: 680px; margin: 0 auto; padding: 32px 16px 48px; }
+    h1 { margin: 0 0 4px; font-size: 1.75rem; }
+    .sub {margin: 0 0 24px; color: var(--muted); }
+    .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 16px;
+    }
+    label { display: block; font-size: 0.875rem; color: var(--muted); margin-bottom: 6px; }
+    textarea {
+        width: 100%;
+        min-height: 90px;
+        resize: vertical;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--bg);
+        color: var(--text);
+        font: inherit;
+    }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+    input[type=range] { width: 100%; }
+    button {
+        width: 100%;
+        padding: 12px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--accent);
+        color: var(--accent-text);
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+    }
+    button:disabled { opacity: 0.6; cursor: wait; }
+    #status { margin-top: 12px; font-size: 0.875rem; color: var(--muted); }
+    #out { margin-top: 12px; white-space: pre-wrap; }
+    @media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
+</style>   
+<body>
+<main>
+    <h1>QrioSera</h1>
+    <p class = "sub"> A small language model written and trained from scratch. It writes short children's stories.</p>
+    <div class="card">
+        <label for="prompt">Start of the story</label>
+        <textarea id="prompt" maxlength="500">One day, a little girl named Mia</textarea>
+        <div class="row">
+            <div>
+                <label for="temp">Creativity: <span id="tempVal">0.8</span></label>
+                <input id="temp" type="range" min="0.1" max="1.5" value="0.8">
+            </div>
+            <div>
+                <label for="len">Length: <span id="lenVal">200</span> tokens</label>
+                <input id="len" type="range" min="50" max="300" step="10" value="200">
+            </div>
+        </div>
+        <button id="go">Write story</button>
+        <div id="status"></div>
+        <div id="out"></div>
+    </div>
+</main>
+<script>
+    const $ = (id) => document.getElementById(id);
+
+    $("temp").addEventListener("input", () => {
+        $("tempVal").textContent = $("temp").value;
+    });
+    $("len").addEventListener("input", () => {
+        $("lenVal").textContent = $("len").value;
+    });
+
+    $("go").addEventListener("click", async () => {
+        const prompt = $("prompt").value.trim();
+        if (!prompt) {
+            $("status").textContent = "Type the start of a story first.";
+            return;
+        }
+        $("go").disabled = true;
+        $("status").textContent = "Writing...";
+        $("out").textContent = "";
+        try {
+            const res = await fetch("/generate", {
+                method: "POST",
+                headers: { "Content-Type": "application/json"},
+                body: JSON.stringify({
+                    prompt: prompt,
+                    temperature: parseFloat($("temp").value),
+                    max_new_tokens: parseInt($("len").value, 10),
+                }),
+            });
+            if (!res.ok) throw new Error("server error " + res.status);
+            const data = await res.json();
+            $("out").textContent = data.text;
+            $("status").textContent = data.tokens + " tokens written";
+        } catch (e) {
+        $("status").textContent = "Something went wrong: " + e.message;
+        } finally {
+        $("go").disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
