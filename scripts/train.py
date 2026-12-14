@@ -37,7 +37,7 @@ def main():
     parser.add_argument("--out", default= "checkpoints")
     parser.add_argument("--max_iters", type=int, default=5000)
     args = parser.parse_args()
-    os.makedirs(args.out), exist_ok=True
+    os.makedirs(args.out, exist_ok=True)
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
     use_amp = device == "cuda"
