@@ -91,7 +91,7 @@ def main():
             total = 0.0
             for _ in range(EVAL_ITERS):
                 x, y = get_batch(split, BLOCK_SIZE, BATCH_SIZE, device)
-                with torch.autocasr(device_type=device, dtype=torch.float16, enabled=use_amp):
+                with torch.autocast(device_type=device, dtype=torch.float16, enabled=use_amp):
                     _, loss = model(x, y)
                 total += loss.item()
             out[split] = total / EVAL_ITERS
