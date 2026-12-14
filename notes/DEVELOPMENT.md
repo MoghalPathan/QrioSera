@@ -64,9 +64,9 @@ without introduction and sentences can break near the end.
 | Dec 14 | model.py done| Done |
 | Dec 14 | train.py written (AdamW, cosine LR, fp16, checkpoints) | In progress |
 
-
+ 
 | Dec 14 | train.py done | Done |
-| Dec 14 | generate.py written (temprature and top-k sampling) | In progress |
+| Dec 14 | generate.py written (temperature and top-k sampling) | In progress |
 
 | Dec 14 | generate.py done | Done |
 | Dec 14 | All 5 code files pushed, ready for first Colab run | Done |

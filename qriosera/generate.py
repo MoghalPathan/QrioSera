@@ -8,12 +8,12 @@ from qriosera.tokenizer import load_tokenizer
 
 
 @torch.no_grad()
-def generate(model, idx, max_new_tokens, eos_id, temprature=0.8, top_k=40):
+def generate(model, idx, max_new_tokens, eos_id, temperature=0.8, top_k=40):
     model.eval()
     for _ in range(max_new_tokens):
         idx_cond = idx[:, -model.cfg.block_size:]
         logits, _ = model(idx_cond)
-        logits = logits[:, -1, :] / temprature
+        logits = logits[:, -1, :] / temperature
         if top_k is not None:
             v, _ = torch.topk(logits, min(top_k, logits.size(-1)))
             logits[logits < v[:, [-1]]] = float("-inf")
@@ -31,7 +31,7 @@ def main():
     parser.add_argument("--tok", default="tokenizer")
     parser.add_argument("--prompt", default="Once uopn a time")
     parser.add_argument("--max_new_tokens", type=int, default=200)
-    parser.add_argument("--temprature", type=float, default=0.8)
+    parser.add_argument("--temperature", type=float, default=0.8)
     parser.add_argument("--top_k", type=int, default=40)
     args = parser.parse_args()
 
@@ -50,7 +50,7 @@ def main():
 
     out = generate(
         model, idx, args.max_new_tokens, eos_id,
-        temprature=args.temprature, top_k= args.top_k,
+        temperature=args.temperature, top_k= args.top_k,
     )
     print(tok.decode(out[0].tolist()))
 
