@@ -6,7 +6,7 @@ Version 0.1
 Qriosera is a small GPT-style language model built from scratch to learn how LLMs work. It is trained on short stories and runs on a free Colab T4 GPU.
 
 ## 2. Objectives
-- Wrte a tokennizer, transformr and training loop byhand in PyTorch
+- Write a tokenizer, transformr and training loop byhand in PyTorch
 - train a model of about 10M parameters
 - Later: fine-tune a small open model, then deploy it with FastAPI
 
@@ -32,6 +32,11 @@ at the end, gap about 0.08 (no overfitting). Best checkpoint: iteration 4750.
 Sample: coherent short story with correct grammar. Weakness: characters appear
 without introduction and sentences can break near the end.
 
+Sampling test (prompt "One day, a little girl named Mia"): temperature 0.5 gives
+clean, safe text; 0.8 is balanced but starts repeating objects and drifts names
+over 200 tokens; 1.2 is creative but breaks logic. Limits at 10M parameters:
+weak long-range consistency (names, objects).
+
 ## 7. Problems and Solutions
 | Problem | Solution |
 |---|---|
@@ -44,6 +49,7 @@ without introduction and sentences can break near the end.
 | Attention missing forward | Typo forword, fixed to forward |
 | torch has no attribute lomg in generate.py | Typo, fixed to long |
 | args.max_new_tokens error in generate.py | Typo fixed |
+| unrecognized argument --temperature in generate.py | Typo temprature, fixed to temperature |
 
 ## 8. Development Log
 | Date | What was done | Status |
@@ -51,31 +57,22 @@ without introduction and sentences can break near the end.
 | Dec 09 | Colab T4 GPU checked | Done |
 | Dec 09 | GitHub repo and folder structure created | Done |
 | Dec 09 | tokenizer.py written | Done |
-
-
 | Dec 10 | tokenizer.py done, project pushed to GitHub | Done |
 | Dec 10 | data.py written(TinyStories, train.bin and val.bin, get_batch) | In progress |
-
-
 | Dec 14 | data.py done| Done |
 | Dec 14 | model.py written (GPT, 4 layers, about 10M params) | In progress |
-
-
 | Dec 14 | model.py done| Done |
 | Dec 14 | train.py written (AdamW, cosine LR, fp16, checkpoints) | In progress |
-
- 
 | Dec 14 | train.py done | Done |
 | Dec 14 | generate.py written (temperature and top-k sampling) | In progress |
-
 | Dec 14 | generate.py done | Done |
 | Dec 14 | All 5 code files pushed, ready for first Colab run | Done |
-
 | Dec 14 | data.py, model.py, train.py, generate.py written | Done |
 | Dec 14 | Colab setup, data prepared (44.3M train tokens) | Done |
 | Dec 14 | Fixed 9 typos across tokenizer, model, train and generate | Done |
 | Dec 14 | First training run finished, val loss 1.94 | Done |
 | Dec 14 | First story generated | Done |
+| Dec 14 | Sampling tests at 3 temperatures | Done |
 
 ## 9. Future Improvements
 - Stage 2: fine-tuning
