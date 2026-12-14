@@ -46,7 +46,7 @@ def main():
     eos_id = tok.token_to_id("<eos>")
 
     ids = tok.encode(args.prompt).ids
-    idx = torch.tensor([ids], dtype=torch.lomg, device=device)
+    idx = torch.tensor([ids], dtype=torch.long, device=device)
 
     out = generate(
         model, idx, args.Max_new_tokens, eos_id,
