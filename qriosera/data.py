@@ -18,7 +18,7 @@ def story_iterator(split, max_stories):
         yield row["text"]
 
 
-def prepare(max_train=200_000, max_val=5_000):
+def prepare(max_train=500_000, max_val=5_000):
     os.makedirs(DATA_DIR, exist_ok=True)
 
     if not os.path.exists(os.path.join(TOK_DIR, "vocab.jason")):
