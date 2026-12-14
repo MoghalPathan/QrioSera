@@ -8,7 +8,7 @@ def train_tokenizer(text_iterator, save_dir, vocab_size=8000):
         text_iterator,
         vocab_size=vocab_size,
         min_frequency=2,
-        specuial_tokens=["<pad>", "<eos>"],
+        special_tokens=["<pad>", "<eos>"],
     )
     tok.save_model(save_dir)
 

@@ -52,6 +52,9 @@ To fill after the first training run.
 | Dec 14 | train.py done | Done |
 | Dec 14 | generate.py written (temprature and top-k sampling) | In progress |
 
+| Dec 14 | generate.py done | Done |
+| Dec 14 | All 5 code files pushed, ready for first Colab run | Done |
+
 ## 9. Future Improvements
 - Stage 2: fine-tuning
 - Stage 3: deployment and evaluation
