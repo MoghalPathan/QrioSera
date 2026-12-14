@@ -17,7 +17,7 @@ self-attention + MLP), learned position embeddings, tied input and output
 embeddings.
 
 ## 4. Technology Stack
-Python. PuTorch, Hugging Face tokenizers and datasets, VS Code , Github, Google Colab (T4 GPU)
+Python, PyTorch, Hugging Face tokenizers and datasets, VS Code , Github, Google Colab (T4 GPU)
 
 ## 5. Dataset and Training
 Dataset: TinyStories (200,000 train stories, 5,000 validation), byte-level BPE
