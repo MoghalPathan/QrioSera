@@ -49,7 +49,7 @@ def main():
     idx = torch.tensor([ids], dtype=torch.long, device=device)
 
     out = generate(
-        model, idx, args.Max_new_tokens, eos_id,
+        model, idx, args.max_new_tokens, eos_id,
         temprature=args.temprature, top_k= args.top_k,
     )
     print(tok.decode(out[0].tolist()))
