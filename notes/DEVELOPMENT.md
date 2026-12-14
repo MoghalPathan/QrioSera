@@ -11,8 +11,8 @@ Qriosera is a small GPT-style language model built from scratch to learn how LLM
 - Later: fine-tune a small open model, then deploy it with FastAPI
 
 ## 3. Architecture
-GPT-style decoder-only transformer. 4 layers, 6 heads, width 384, context 256
-tokens, vocab 8000, 10,262,784 parameters. Pre-LayerNorm blocks (causal
+GPT-style decoder-only transformer. 8 layers, 8 heads, width 512, context 256
+tokens, vocab 8000, 29,430,784 parameters. Pre-LayerNorm blocks (causal
 self-attention + MLP), learned position embeddings, tied input and output
 embeddings.
 
@@ -36,6 +36,14 @@ Sampling test (prompt "One day, a little girl named Mia"): temperature 0.5 gives
 clean, safe text; 0.8 is balanced but starts repeating objects and drifts names
 over 200 tokens; 1.2 is creative but breaks logic. Limits at 10M parameters:
 weak long-range consistency (names, objects).
+
+Run 2 (30M model, 500,000 stories = 110.7M train tokens, Colab T4, 5000
+iterations, about 0.29 s per step): val loss 1.78 (train 1.72), best 1.7746
+at iteration 4750, against 1.94 for the 10M model. Gap between train and val
+about 0.06. Training resumed correctly from last.pt after a Colab disconnect.
+
+Sample (30M, temperature 0.8): clear story structure (problem, helper, ending),
+stops with <eos>. Remaining weaknesses: small logic slips and repeated nouns.
 
 ## 7. Problems and Solutions
 | Problem | Solution |
@@ -73,6 +81,9 @@ weak long-range consistency (names, objects).
 | Dec 14 | First training run finished, val loss 1.94 | Done |
 | Dec 14 | First story generated | Done |
 | Dec 14 | Sampling tests at 3 temperatures | Done |
+| Dec 14 | Scaled model to 8 layers, width 512 (29.4M parameters), data to 500k stories | Done |
+| Dec 14 | Second training run finished, val loss 1.78 | Done |
+| Dec 14 | 30M model samples checked, better structure than 10M | Done |
 
 ## 9. Future Improvements
 - Stage 2: fine-tuning
