@@ -5,6 +5,7 @@ from pathlib import Path
 import torch
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
+from huggingface_hub import hf_hub_download
 from pydantic import BaseModel, Field
 
 from qriosera.generate import generate
@@ -12,7 +13,11 @@ from qriosera.model import GPT, GPTConfig
 from qriosera.tokenizer import load_tokenizer
 
 BASE = Path(__file__).resolve().parent
+MODEL_REPO = os.environ.get("MODEL_REPO", "MoghalPathan/QrioSera-1")
+MODEL_FILE = "qriosera_30m.pt"
 MODEL_PATH = os.environ.get("MODEL_PATH", "checkpoints/qriosera_30m.pt")
+if not os.path.exists(MODEL_PATH):
+    MODEL_PATH = hf_hub_download(repo_id=MODEL_REPO, filename=MODEL_FILE)
 TOK_DIR = os.environ.get("TOK_DIR", "tokenizer")
 
 device = "cpu"
