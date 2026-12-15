@@ -1,0 +1,4 @@
+fastapi
+uvicorn
+tokenizers
+huggingface_hub

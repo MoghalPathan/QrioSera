@@ -84,14 +84,14 @@ stops with <eos>. Remaining weaknesses: small logic slips and repeated nouns.
 | Dec 14 | Scaled model to 8 layers, width 512 (29.4M parameters), data to 500k stories | Done |
 | Dec 14 | Second training run finished, val loss 1.78 | Done |
 | Dec 14 | 30M model samples checked, better structure than 10M | Done |
-<<<<<<< HEAD
 | Dec 14 | Exported lean weights (113 MB), deployment started | Done |
 | Dec 14 | serve/app.py written (FastAPI: /generate, /health) | In progress |
 | Dec 15 | serve/static/index.html written (web page) | In progress |
 | Dec 15 | Server and web page tested locally, working | Done |
-=======
+| Dec 15 | Model published om Hugging Face (qioSera-1, public) | Done |
+| Dec 15 | space/ folder written (DockerFile, requirements, README) | In progress |
 
->>>>>>> ee33c424cd3c0b1f5c72d80c3673585b68c80ded
+
 ## 9. Future Improvements
 - Stage 2: fine-tuning
 - Stage 3: deployment and evaluation
