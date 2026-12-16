@@ -6,7 +6,7 @@ ENV PATH="/home/user/.local.bin:$PATH"
 
 WORKDIR /app
 
-COPY --chown=user requirements.txtx .
+COPY --chown=user space/requirements.txt .
 RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
 RUN pip install --no-cache-dir -r requirements.txt
 
