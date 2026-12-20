@@ -1,73 +1,117 @@
 # QrioSera
 
-A small GPT-style language model written and trained from scratch in Pytorch. IT writes children's stories.
+QrioSera is a small GPT-style language model written and trained from scratch
+in PyTorch. It generates short children's stories; it is a learning project,
+not a general-purpose chat assistant.
 
-Model weights: https://huggingface.co/MoghalPathan/QrioSera-1
+The pretrained 29.4M-parameter model is available on
+[Hugging Face](https://huggingface.co/MoghalPathan/QrioSera-1).
 
-# Results
+## Results
 
 | Model | Layers | Width | Parameters | Training stories | Validation loss |
-|---|---|---|---|---|---|
+|---|---:|---:|---:|---:|---:|
 | 10M | 4 | 384 | 10.3M | 200,000 | 1.94 |
 | 30M (QrioSera-1) | 8 | 512 | 29.4M | 500,000 | 1.78 |
 
-Both were trained for 5000 steps on a free colav T4 GPU. The 30M run took about 15 minutes.
+Both models were trained for 5,000 steps on a Colab T4 GPU. The 30M run took
+about 15 minutes.
 
-## What is inside
+## Features
 
-- Byte-level BPE tokenizer (vacabulary of 8000)
-- Decoder-only transformer with casual self-attention, written by hand
-- Training loop with AdamW, cosine learning rate, mixed precision and resumable checkpoints
-- Sampling with temperature and top-k
-- FastAPI server with a small web page
+- Byte-level BPE tokenizer with an 8,000-token vocabulary
+- Handwritten decoder-only transformer with causal self-attention
+- Training with AdamW, cosine learning-rate decay, mixed precision, and resumable checkpoints
+- Text generation with temperature and top-k sampling
+- FastAPI server with `/health` and `/generate` endpoints
 
-## Project structure
+## Project layout
 
+```text
+qriosera/   Tokenizer, data preparation, model, and generation
+scripts/    Training script
+serve/      FastAPI server and static web assets
+space/      Docker configuration for deployment
+notes/      Development notes
 ```
-qriosera /   tokenizer, data, model, generation
-scripts/     training scripts
-serve/       FastAPI server and web page
-space/       DockerFile and requirements for deployment
-notes/       devlopement document
+
+## Setup
+
+Python 3.10 or later is recommended. From the repository root, install the
+dependencies:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
-## How to run 
+On Windows PowerShell, activate the environment with
+`.venv\Scripts\Activate.ps1`.
 
-Install and prepare the data:
+## Prepare training data
 
-```
-pip install -r requirements.txt
+Download and prepare TinyStories data and train the tokenizer:
+
+```bash
 python -m qriosera.data
 ```
 
-Train (a GPU is needed, for example a freee Colab T4):
+This creates `data/train.bin`, `data/val.bin`, and tokenizer files under
+`tokenizer/`. The data is downloaded from Hugging Face, so this step requires
+an internet connection and can take time.
 
-```
+## Train
+
+Training runs on a GPU when CUDA is available; otherwise it runs on CPU and
+will be much slower. Checkpoints are written to `checkpoints/`.
+
+```bash
 python scripts/train.py --out checkpoints --max_iters 5000
 ```
 
-Generate a story:
+## Generate a story
 
-```
-python -m qriosera.generate --ckpt checkpoints/best.pt --prompt "Once upon a time"
-```
+After training, generate text from the best checkpoint:
 
-Run the web page (needs `pip install fastapi uvicorn huggingface_hub`):
-
-```
-uvicorn serve.app:app --port 8000
+```bash
+python -m qriosera.generate \
+  --ckpt checkpoints/best.pt \
+  --prompt "Once upon a time"
 ```
 
-The server downloads the weights from the Hugging Face model page if they are not found in `chekpoints/`.
+## Run the API server
 
-##Limitations
+Start the server from the repository root:
 
-QrioSera only knows simple children's stories. It keeps sentences correct, but over a longer story it can repeat words, mix up names and break the logic. It is a learning projrct and not a chat assistant.
+```bash
+uvicorn serve.app:app --host 127.0.0.1 --port 8000
+```
 
-## Data
+If `checkpoints/qriosera_30m.pt` is not present, the server downloads the
+pretrained weights from the Hugging Face repository on startup. Check the
+server health:
 
-trained on TinyStories (Elden and Li, 2023): https://arxiv.org/abs/2305.07759
+```bash
+curl http://127.0.0.1:8000/health
+```
 
-## License
+Generate a story with the API:
 
-Apache License 2.0. See the LICENSE file.
+```bash
+curl -X POST http://127.0.0.1:8000/generate \
+  -H "Content-Type: application/json" \
+  -d '{"prompt":"Once upon a time","max_new_tokens":120}'
+```
+
+## Limitations
+
+QrioSera is trained for simple children's stories. It can produce grammatical
+sentences, but may repeat words, confuse names, or lose track of a story's
+logic. It is not a chat assistant.
+
+## Dataset and license
+
+The model was trained on [TinyStories](https://arxiv.org/abs/2305.07759)
+(Eldan and Li, 2023). This project is licensed under the Apache License 2.0;
+see [LICENSE](LICENSE).
