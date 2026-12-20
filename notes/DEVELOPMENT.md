@@ -91,6 +91,7 @@ stops with <eos>. Remaining weaknesses: small logic slips and repeated nouns.
 | Dec 15 | Model published om Hugging Face (qioSera-1, public) | Done |
 | Dec 15 | space/ folder written (DockerFile, requirements, README) | In progress |
 | Dec 16 | EC2 server qriosera-server launched, Docker installed | Done |
+| Dec 16 | Container running on the server, health check and story test passed | Done |
 
 
 ## 9. Future Improvements
