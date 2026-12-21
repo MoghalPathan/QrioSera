@@ -1,7 +1,7 @@
 # QrioSera
 
 QrioSera is a small GPT-style language model written and trained from scratch
-in PyTorch. It generates short children's stories; it is a learning project,
+in PyTorch. It generates small children's stories; it is a learning project,
 not a general-purpose chat assistant.
 
 The pretrained 29.4M-parameter model is available on
