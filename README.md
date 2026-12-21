@@ -11,7 +11,6 @@ Live demo: https://qriosera.duckdns.org
 
 ## Results
 
-| | | | | | |
 | Model | Layers | Width | Parameters | Training stories | Validation loss |
 |---|---:|---:|---:|---:|---:|
 | 10M | 4 | 384 | 10.3M | 200,000 | 1.94 |
