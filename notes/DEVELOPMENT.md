@@ -97,6 +97,7 @@ stops with <eos>. Remaining weaknesses: small logic slips and repeated nouns.
 | Dec 16 | Container running on the server, health check and story test passed | Done |
 | Dec 21 | DuckDNS auto update (cron), Caddy HTTPS | Done |
 | Dec 21 | QrioSera live at https://qriosera.duckdns.org | Done |
+| Dec 21 | Model card and tokenizer uploaded to Hugging Face | Done |
 
 
 ## 9. Future Improvements
