@@ -17,7 +17,7 @@ Live demo: https://qriosera.duckdns.org
 | 30M (QrioSera-1) | 8 | 512 | 29.4M | 500,000 | 1.78 |
 
 Both models were trained for 5,000 steps on a Colab T4 GPU. The 30M run took
-about 15 minutes.
+about 30 minutes.
 
 ## Features
 
