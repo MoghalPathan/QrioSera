@@ -58,6 +58,9 @@ stops with <eos>. Remaining weaknesses: small logic slips and repeated nouns.
 | torch has no attribute lomg in generate.py | Typo, fixed to long |
 | args.max_new_tokens error in generate.py | Typo fixed |
 | unrecognized argument --temperature in generate.py | Typo temprature, fixed to temperature |
+| Page failed on the server: file not found | Folder name typed as STATIC; Linux is case-sensitive, Windows is not. Fixed to static |
+| Container could not find uvicorn | Typo in Dockerfile PATH (.local.bin instead of .local/bin) |
+| torch install failed in Docker build | Pip index changed; upgraded pip and pinned the CPU wheel |
 
 ## 8. Development Log
 | Date | What was done | Status |
@@ -92,6 +95,8 @@ stops with <eos>. Remaining weaknesses: small logic slips and repeated nouns.
 | Dec 15 | space/ folder written (DockerFile, requirements, README) | In progress |
 | Dec 16 | EC2 server qriosera-server launched, Docker installed | Done |
 | Dec 16 | Container running on the server, health check and story test passed | Done |
+| Dec 21 | DuckDNS auto update (cron), Caddy HTTPS | Done |
+| Dec 21 | QrioSera live at https://qriosera.duckdns.org | Done |
 
 
 ## 9. Future Improvements
