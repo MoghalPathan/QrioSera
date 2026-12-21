@@ -7,6 +7,8 @@ not a general-purpose chat assistant.
 The pretrained 29.4M-parameter model is available on
 [Hugging Face](https://huggingface.co/MoghalPathan/QrioSera-1).
 
+Live demo: https://qriosera.duckdns.org
+
 ## Results
 
 | Model | Layers | Width | Parameters | Training stories | Validation loss |
