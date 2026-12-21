@@ -43,7 +43,7 @@ class GenerateRequest(BaseModel):
 
 @app.get("/")
 def home():
-    return FileResponse(BASE /  "STATIC" / "index.html")
+    return FileResponse(BASE /  "static" / "index.html")
 
 
 @app.get("/health")
