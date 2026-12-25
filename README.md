@@ -2,7 +2,7 @@
 
 QrioSera is a 29.4M-parameter GPT-style language model written and trained from scratch in PyTorch. It generates short children's stories — a focused from-scratch build, not a general-purpose chat assistant.
 
-![QrioSera Platform landing page](docs/platform.webp)
+[![QrioSera Platform landing page](docs/platform.webp)](https://qriosera.duckdns.org)
 
 - **Live platform:** [qriosera.duckdns.org](https://qriosera.duckdns.org) — API keys, playground, usage logs, docs and a public HTTP API
 - **Platform repo:** [MoghalPathan/host](https://github.com/MoghalPathan/host) (Next.js + libSQL)
@@ -10,6 +10,17 @@ QrioSera is a 29.4M-parameter GPT-style language model written and trained from 
 - **Portfolio case study:** [navedkorabu.vercel.app/projects/qriosera](https://navedkorabu.vercel.app/projects/qriosera)
 
 QrioSera-1 uses 8 layers, 8 attention heads, width 512, a 256-token context and an 8,000-token byte-level BPE vocabulary. The live demo runs through the developer platform in [`host`](https://github.com/MoghalPathan/host), which proxies generations to the FastAPI inference server in `serve/`.
+
+## Screenshots
+
+**Live demo — the real QrioSera-1 generating a story, no sign-up needed:**
+
+[![QrioSera-1 live demo generating a story](docs/live-demo.webp)](https://qriosera.duckdns.org)
+
+| Model & training page | Mission Control |
+| --- | --- |
+| [![Model and training repository page](docs/model.webp)](https://qriosera.duckdns.org/model) | [![Mission Control status board](docs/status.webp)](https://qriosera.duckdns.org/status) |
+| Live repository stats, architecture and inference server health at [`/model`](https://qriosera.duckdns.org/model) | Live service checks, aggregate usage and published limits at [`/status`](https://qriosera.duckdns.org/status) |
 
 ## Results
 
