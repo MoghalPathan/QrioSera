@@ -1,13 +1,15 @@
 # QrioSera
 
-QrioSera is a small GPT-style language model written and trained from scratch
-in PyTorch. It generates small children's stories; it is a learning project,
-not a general-purpose chat assistant.
+QrioSera is a 29.4M-parameter GPT-style language model written and trained from scratch in PyTorch. It generates short children's stories — a focused from-scratch build, not a general-purpose chat assistant.
 
-The pretrained 29.4M-parameter model is available on
-[Hugging Face](https://huggingface.co/MoghalPathan/QrioSera-1).
+![QrioSera Platform landing page](docs/platform.webp)
 
-Live demo: https://qriosera.duckdns.org
+- **Live platform:** [qriosera.duckdns.org](https://qriosera.duckdns.org) — API keys, playground, usage logs, docs and a public HTTP API
+- **Platform repo:** [MoghalPathan/host](https://github.com/MoghalPathan/host) (Next.js + libSQL)
+- **Weights:** [MoghalPathan/QrioSera-1](https://huggingface.co/MoghalPathan/QrioSera-1) on Hugging Face
+- **Portfolio case study:** [navedkorabu.vercel.app/projects/qriosera](https://navedkorabu.vercel.app/projects/qriosera)
+
+QrioSera-1 uses 8 layers, 8 attention heads, width 512, a 256-token context and an 8,000-token byte-level BPE vocabulary. The live demo runs through the developer platform in [`host`](https://github.com/MoghalPathan/host), which proxies generations to the FastAPI inference server in `serve/`.
 
 ## Results
 
@@ -17,7 +19,7 @@ Live demo: https://qriosera.duckdns.org
 | 30M (QrioSera-1) | 8 | 512 | 29.4M | 500,000 | 1.78 |
 
 Both models were trained for 5,000 steps on a Colab T4 GPU. The 30M run took
-about 30 minutes.
+about 30 minutes. QrioSera-1 uses 8 attention heads and a 256-token context.
 
 ## Features
 
@@ -35,6 +37,7 @@ scripts/    Training script
 serve/      FastAPI server and static web assets
 space/      Docker configuration for deployment
 notes/      Development notes
+docs/       Screenshots
 ```
 
 ## Setup
